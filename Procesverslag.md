@@ -250,3 +250,4 @@ const createAccountGet = () => {
 
 export default createAccountGet;
 ```
+En als laatst heb ik ook nog een functie toegevoegd dat he deze app op "add to home screen" kan doen zodat het echt lijkt alsof het een app is. Ik ben super blij met wat ik heb gemaakt en heb heel veel geleerd. Het was voor mij vooral even weer opfrissen van het coderen. Ik kan niet wachten om ook te werken met een backend en een fullstack app ervan te maken.
