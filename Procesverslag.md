@@ -206,3 +206,47 @@ document.querySelector('#nutri-carbs').style.width = `${koolhydratenResult}%`;
 document.querySelector('#nutri-protein').style.width = `${eiwittenResult}%`;
 document.querySelector('#nutri-fat').style.width = `${fatResult}%`;
 ```
+Wat ook een leerzame functie voor mij was het updaten de account gegevens en het verwijderen van items. Hiervoor moest ik namelijk de `input` gebruiken van de gebruiker en dit dat weer verwerken in Javascript.
+
+```javascript
+const createAccountGet = () => {
+  const app = document.querySelector('.app');
+
+  app.innerHTML = `
+    <div class="container">
+      <input class="input_value" type="text" id="user-name-input" placeholder="Your name"/>
+      <input class="input_value is--text-green" inputmode="numeric" pattern="[0-9]*" type="text" id="user-calories-input" placeholder="calories goal"/>
+      <input class="input_value is--text-pink" inputmode="numeric" pattern="[0-9]*" type="text" id="user-carbs-input" placeholder="Carbs goal"/>
+      <input class="input_value is--text-blue" inputmode="numeric" pattern="[0-9]*" type="text" id="user-protein-input" placeholder="Protein goal"/>
+      <input class="input_value is--text-orange" inputmode="numeric" pattern="[0-9]*" type="text" id="user-fats-input" placeholder="Fat goal"/>
+      <button  class="input_value is--green" id="create-account-btn">Create account</button>
+    </div>
+  `;
+
+  const nameInput = document.querySelector('#user-name-input');
+  const caloriesInput = document.querySelector('#user-calories-input');
+  const carbsInput = document.querySelector('#user-carbs-input');
+  const proteinInput = document.querySelector('#user-protein-input');
+  const fatsInput = document.querySelector('#user-fats-input');
+  const createBtn = document.querySelector('#create-account-btn');
+
+  createBtn.addEventListener('click', () => {
+    createAccount();
+  });
+
+  const createAccount = () => {
+    const user = {
+      name: nameInput.value,
+      calories: caloriesInput.value,
+      carbs: carbsInput.value,
+      protein: proteinInput.value,
+      fats: fatsInput.value,
+    };
+
+    localStorage.setItem('user', JSON.stringify(user));
+    routie('');
+  };
+};
+
+export default createAccountGet;
+```
