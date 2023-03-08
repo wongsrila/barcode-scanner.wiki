@@ -48,3 +48,61 @@ try {
 Ik heb vervolgens hulp gevraagd aan een klasgenoot die deze opdracht ook deed, en hij had precies hetzelfde code en bij hem werkte die wel. Toen ben ik erachter gekomen dat het aan mijn laptop lag en niet aan de code... Ik moest dus op zoek gaan naar een ander alternatief.
 
 # Week 2
+Deze week ben ik gestart met het gebruiken van een libary die barcodes scant. De libary heet [html5-qrcode](https://www.npmjs.com/package/html5-qrcode). Na wat documentatie gelezen te hebben ben ik begonnen met het coderen. Deze libary had twee mogelijkheden. Je kon voor een end-to-end code gaan. Hiermee wordt alles kwa frontend al voor je gedaan en is het super gemakkelijk om het werkend te krijgen. En de tweede optie is de "advanced" manier en hier moet je ook je eigen frontend maken en is meer code vereist. Ik ben begonnen met de eerste optie om te kijken of het ook echt werkt.
+
+```javascript
+function onScanSuccess(decodedText, decodedResult) {
+  // handle the scanned code as you like, for example:
+  console.log(`Code matched = ${decodedText}`, decodedResult);
+}
+
+function onScanFailure(error) {
+  // handle scan failure, usually better to ignore and keep scanning.
+  // for example:
+  console.warn(`Code scan error = ${error}`);
+}
+
+let html5QrcodeScanner = new Html5QrcodeScanner(
+  "reader",
+  { fps: 10, qrbox: {width: 250, height: 250} },
+  /* verbose= */ false);
+html5QrcodeScanner.render(onScanSuccess, onScanFailure);
+```
+En dit werkte ook gelijk. Ik was super blij hiermee, en heb een beetje gespeeld met de frontend om het wat gebruiksvriendelijker te maken. Nu dit werkt ben ik eigelijk gelijk overgestapt naar de advanced modes van de barcode scanner omdat ik wist dat ik deze toch ooit moet gaan gebruiken. Ook heb ik dan meer vrijheid in de code zelf en kan ik meer zelf aanpassen. Met de gescande barcode is het nu de taak om deze barcode in de fetch van de api te stoppen. 
+
+```javascript
+Html5Qrcode.getCameras()
+    .then((devices) => {
+      if (devices && devices.length) {
+        const cameraId = devices[0].id;
+        const html5QrCode = new Html5Qrcode('reader');
+        html5QrCode
+          .start(
+            cameraId,
+            {
+              fps: 20,
+              qrbox: { width: 600, height: 400 },
+              facingMode: 'environment',
+            },
+            (decodedText) => {
+              fetch(
+                `https://world.openfoodfacts.org/api/v0/product/${decodedText}.json`,
+              )
+                .then((response) => response.json())
+                .then((data) => dataInfo(data))
+                .catch((error) => {
+                  console.error('There was an error!', error);
+                });
+            },
+            (errorMessage) => {
+              // console.error(errorMessage);
+            },
+          )
+          .catch((err) => {
+            console.log(err);
+          });
+```
+
+Ik ben super blij dat deze basis functie werkt! Vervolgens wilde ik de twee functies opsplitsen in verschillende Javascript bestanden. Hier liep ik echter vast. Ik begreep niet hoe ik dit moest doen. Dit heb ik dus voor nu even gelaten en was ik mij gaan focussen op de frontend.
+
+# Week 3
